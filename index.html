@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calculadoras</title>
+<title>Calculadoras – Prof. Deyko Teixeira</title>
 <style>
 :root{--azul:#005A8C;--bg:#F4F7FA;--card:#fff;--txt:#1b2430;--cinza:#5b6675;--linha:#dfe5ec;--sel:#E3EEF6;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--azul:#5AAEE0;--bg:#0F1720;--card:#17212C;--txt:#E7EDF3;--cinza:#9AA7B5;--linha:#2A3644;--sel:#16354B;color-scheme:dark}}
@@ -10,20 +10,20 @@ html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--txt);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 nav{display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--card);border-bottom:3px solid var(--azul);flex-wrap:wrap}
 nav img{height:34px;background:#fff;border-radius:6px;padding:2px}
-nav b{color:var(--azul);font-size:1.05rem;margin-right:6px}
+nav b{color:var(--azul);font-size:1rem;margin-right:6px}
 nav a{font:inherit;font-weight:600;font-size:.95rem;color:var(--txt);text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid var(--linha)}
 nav a:hover{border-color:var(--azul)}
 nav a[aria-current="page"]{background:var(--sel);border-color:var(--azul);color:var(--azul)}
 nav a:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
 nav .nova{margin-left:auto;font-weight:400;font-size:.85rem;border:0;color:var(--cinza);padding:7px 4px}
 iframe{flex:1;width:100%;border:0;background:var(--bg)}
-@media (max-width:560px){nav{padding:8px 12px;gap:6px} nav b{display:none} nav a{padding:6px 11px;font-size:.88rem} nav .nova{display:none}}
+@media (max-width:560px){nav{padding:8px 12px;gap:6px} nav b{flex-basis:100%;font-size:.9rem} nav a{padding:6px 11px;font-size:.88rem} nav .nova{display:none}}
 </style></head><body>
 <nav aria-label="Calculadoras">
-  <img src="logo.png" alt="Colégio Marista João Paulo II"><b>Calculadoras</b>
-  <a href="#recuperacao" data-p="recuperacao.html">Recuperação</a>
-  <a href="#pas" data-p="pas.html">PAS UnB</a>
-  <a href="#vestibular" data-p="vestibular.html">Vestibular UnB</a>
+  <img src="logo.png" alt="Colégio Marista João Paulo II"><b id="nome">Calculadoras – Prof. Deyko Teixeira</b>
+  <a href="#recuperacao" data-p="recuperacao.html" data-nome="Calculadora da Recuperação">Recuperação</a>
+  <a href="#pas" data-p="pas.html" data-nome="Calculadora PAS UnB">PAS UnB</a>
+  <a href="#vestibular" data-p="vestibular.html" data-nome="Calculadora Vestibular UnB">Vestibular UnB</a>
   <a class="nova" id="nova" href="recuperacao.html" target="_blank" rel="noopener">abrir em tela cheia ↗</a>
 </nav>
 <iframe id="quadro" title="Calculadora"></iframe>
@@ -37,6 +37,8 @@ function mostrar(){
   if (q.getAttribute("src") !== a.dataset.p) q.src = a.dataset.p;
   q.title = "Calculadora: " + a.textContent;
   document.getElementById("nova").href = a.dataset.p;
+  document.getElementById("nome").textContent = a.dataset.nome + " – Prof. Deyko Teixeira";
+  document.title = a.dataset.nome + " – Prof. Deyko Teixeira";
 }
 addEventListener("hashchange", mostrar); mostrar();
 </script>
